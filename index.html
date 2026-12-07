@@ -3,19 +3,21 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>NEXUS OPS // Autonomous AI & Futuristic Systems</title>
+  <title>NEXUS OPS // Autonomous AI &amp; Futuristic Systems</title>
   <style>
     :root {
-      --bg: #030712;
+      --bg: #020617;
       --surface: rgba(15, 23, 42, 0.72);
-      --border: rgba(56, 189, 248, 0.28);
+      --border: rgba(56, 189, 248, 0.25);
       --cyan: #38bdf8;
       --violet: #a855f7;
       --emerald: #34d399;
+      --amber: #fbbf24;
       --text: #f8fafc;
       --muted: #94a3b8;
     }
     * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
     body {
       font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
       background: var(--bg);
@@ -23,159 +25,255 @@
       overflow-x: hidden;
       line-height: 1.6;
     }
-    #stars { position: fixed; inset: 0; z-index: 0; pointer-events: none; }
-    .grid-bg {
+    #hud-bg { position: fixed; inset: 0; z-index: 0; pointer-events: none; }
+    .cyber-floor {
       position: fixed; inset: 0; z-index: 0; pointer-events: none;
-      background-image: linear-gradient(rgba(56,189,248,0.05) 1px, transparent 1px),
-                        linear-gradient(90deg, rgba(56,189,248,0.05) 1px, transparent 1px);
-      background-size: 48px 48px;
-      mask-image: radial-gradient(circle at 50% 30%, black 35%, transparent 85%);
+      background:
+        radial-gradient(circle at 20% 20%, rgba(56,189,248,0.12), transparent 45%),
+        radial-gradient(circle at 80% 75%, rgba(168,85,247,0.12), transparent 45%),
+        linear-gradient(rgba(56,189,248,0.04) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(56,189,248,0.04) 1px, transparent 1px);
+      background-size: 100% 100%, 100% 100%, 44px 44px, 44px 44px;
     }
-    .wrap { position: relative; z-index: 2; max-width: 1140px; margin: 0 auto; padding: 24px 20px 80px; }
+    .wrap { position: relative; z-index: 2; max-width: 1160px; margin: 0 auto; padding: 20px 20px 80px; }
+
     nav {
-      display: flex; justify-content: space-between; align-items: center;
-      padding: 14px 22px; border: 1px solid var(--border); border-radius: 14px;
-      background: var(--surface); backdrop-filter: blur(14px);
+      display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap;
+      padding: 12px 20px; border: 1px solid var(--border); border-radius: 14px;
+      background: rgba(2, 6, 23, 0.82); backdrop-filter: blur(16px);
+      position: sticky; top: 12px; z-index: 20;
     }
-    .logo { font-weight: 800; letter-spacing: 2px; font-size: 16px; color: var(--cyan); }
-    .logo span { color: var(--violet); }
+    .logo { font-weight: 900; letter-spacing: 2px; font-size: 15px; color: var(--cyan); display: flex; align-items: center; gap: 8px; }
+    .pulse-dot { width: 8px; height: 8px; border-radius: 50%; background: var(--emerald); box-shadow: 0 0 12px var(--emerald); animation: pulse 1.8s infinite; }
+    @keyframes pulse { 0%,100% { opacity: 1; transform: scale(1); } 50% { opacity: 0.4; transform: scale(1.3); } }
+    .nav-links { display: flex; gap: 18px; align-items: center; font-size: 13px; }
+    .nav-links a { color: var(--muted); text-decoration: none; font-weight: 600; transition: color 0.2s; }
+    .nav-links a:hover { color: var(--cyan); }
     .nav-cta {
       text-decoration: none; padding: 9px 18px; border-radius: 9px; font-weight: 700; font-size: 13px;
-      background: linear-gradient(135deg, var(--cyan), var(--violet)); color: #020617;
+      background: linear-gradient(135deg, var(--cyan), var(--violet)); color: #020617 !important;
+      box-shadow: 0 0 20px rgba(56,189,248,0.3);
     }
-    .hero { text-align: center; padding: 76px 10px 52px; }
+
+    .hero { text-align: center; padding: 72px 10px 44px; }
     .pill {
-      display: inline-block; padding: 6px 14px; border-radius: 999px; font-size: 12px; font-weight: 600;
+      display: inline-block; padding: 6px 16px; border-radius: 999px; font-size: 11px; font-weight: 700; letter-spacing: 1.4px;
       border: 1px solid var(--border); color: var(--cyan); background: rgba(56,189,248,0.08); margin-bottom: 18px;
     }
     h1 {
-      font-size: clamp(32px, 5vw, 58px); font-weight: 900; line-height: 1.12; letter-spacing: -0.02em;
-      background: linear-gradient(90deg, #fff, var(--cyan), var(--violet)); -webkit-background-clip: text; color: transparent;
-      margin-bottom: 18px;
+      font-size: clamp(34px, 5.4vw, 62px); font-weight: 900; line-height: 1.08; letter-spacing: -0.02em;
+      background: linear-gradient(95deg, #ffffff 10%, #38bdf8 55%, #c084fc 95%);
+      -webkit-background-clip: text; color: transparent; margin-bottom: 18px;
     }
-    .hero p { max-width: 680px; margin: 0 auto 28px; color: var(--muted); font-size: 17px; }
-    .hero-btns { display: flex; gap: 14px; justify-content: center; flex-wrap: wrap; }
+    .hero p { max-width: 700px; margin: 0 auto 28px; color: var(--muted); font-size: 17px; }
+    .hero-btns { display: flex; gap: 14px; justify-content: center; flex-wrap: wrap; margin-bottom: 24px; }
     .btn-primary {
-      padding: 13px 26px; border-radius: 10px; font-weight: 700; text-decoration: none; font-size: 15px;
+      padding: 14px 28px; border-radius: 10px; font-weight: 800; text-decoration: none; font-size: 15px;
       background: linear-gradient(135deg, var(--cyan), var(--violet)); color: #020617;
-      box-shadow: 0 0 28px rgba(56,189,248,0.35);
+      box-shadow: 0 0 32px rgba(56,189,248,0.4); transition: transform 0.2s;
     }
+    .btn-primary:hover { transform: translateY(-2px); }
     .btn-ghost {
-      padding: 13px 24px; border-radius: 10px; font-weight: 600; text-decoration: none; font-size: 15px;
+      padding: 14px 24px; border-radius: 10px; font-weight: 600; text-decoration: none; font-size: 15px;
       border: 1px solid var(--border); color: var(--text); background: var(--surface);
     }
-    .stats {
-      display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 14px; margin: 36px 0 54px;
+    .trust-strip {
+      display: flex; gap: 22px; justify-content: center; flex-wrap: wrap;
+      font-size: 13px; color: var(--emerald); font-weight: 600;
     }
+
+    .stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 14px; margin: 40px 0 56px; }
     .stat-card {
       padding: 20px; border-radius: 14px; border: 1px solid var(--border); background: var(--surface);
-      backdrop-filter: blur(12px); text-align: center;
+      backdrop-filter: blur(12px); text-align: center; position: relative; overflow: hidden;
     }
-    .stat-num { font-size: 28px; font-weight: 800; color: var(--cyan); }
+    .stat-card::before { content: ""; position: absolute; top: 0; left: 0; right: 0; height: 2px; background: linear-gradient(90deg, transparent, var(--cyan), transparent); }
+    .stat-num { font-size: 28px; font-weight: 900; color: var(--cyan); }
     .stat-lbl { font-size: 13px; color: var(--muted); margin-top: 4px; }
-    h2 { font-size: 28px; font-weight: 800; margin-bottom: 20px; text-align: center; }
-    .grid {
-      display: grid; grid-template-columns: repeat(auto-fit, minmax(290px, 1fr)); gap: 18px; margin-bottom: 56px;
-    }
+
+    h2 { font-size: 30px; font-weight: 800; margin-bottom: 10px; text-align: center; }
+    .sec-sub { text-align: center; color: var(--muted); font-size: 15px; margin-bottom: 28px; }
+
+    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 18px; margin-bottom: 60px; }
     .card {
       padding: 24px; border-radius: 16px; border: 1px solid var(--border); background: var(--surface);
-      backdrop-filter: blur(12px); transition: transform 0.2s, border-color 0.2s;
+      backdrop-filter: blur(12px); transition: transform 0.22s, border-color 0.22s, box-shadow 0.22s;
+      position: relative; overflow: hidden;
     }
-    .card:hover { transform: translateY(-4px); border-color: var(--cyan); }
-    .card-tag { font-size: 11px; font-weight: 700; letter-spacing: 1px; color: var(--emerald); margin-bottom: 8px; }
-    .card h3 { font-size: 18px; margin-bottom: 8px; }
+    .card:hover { transform: translateY(-4px); border-color: var(--cyan); box-shadow: 0 12px 30px rgba(56,189,248,0.14); }
+    .card-tag { font-size: 11px; font-weight: 800; letter-spacing: 1.1px; color: var(--emerald); margin-bottom: 8px; }
+    .card h3 { font-size: 18px; margin-bottom: 8px; color: #fff; }
     .card p { font-size: 14px; color: var(--muted); }
+
+    .roi-panel {
+      padding: 32px; border-radius: 18px; border: 1px solid var(--border); background: var(--surface);
+      backdrop-filter: blur(14px); margin-bottom: 56px;
+      display: grid; grid-template-columns: 1.1fr 1fr; gap: 28px; align-items: center;
+    }
+    @media (max-width: 780px) { .roi-panel { grid-template-columns: 1fr; } }
+    .slider-row { margin-bottom: 18px; }
+    .slider-row label { display: flex; justify-content: space-between; font-size: 14px; font-weight: 600; margin-bottom: 8px; }
+    .slider-row input[type=range] { width: 100%; accent-color: var(--cyan); cursor: pointer; }
+    .roi-out {
+      padding: 24px; border-radius: 14px; background: rgba(2,6,23,0.9); border: 1px solid rgba(56,189,248,0.35);
+      text-align: center;
+    }
+    .roi-big { font-size: 38px; font-weight: 900; color: var(--emerald); margin: 6px 0; }
+
     .pilot-box {
-      padding: 34px; border-radius: 18px; border: 1px solid rgba(168,85,247,0.4);
-      background: linear-gradient(135deg, rgba(15,23,42,0.9), rgba(30,27,75,0.75));
-      display: grid; grid-template-columns: 1.2fr 1fr; gap: 24px; align-items: center;
+      padding: 34px; border-radius: 18px; border: 1px solid rgba(168,85,247,0.45);
+      background: linear-gradient(135deg, rgba(15,23,42,0.92), rgba(30,27,75,0.78));
+      display: grid; grid-template-columns: 1.2fr 1fr; gap: 24px; align-items: center; margin-bottom: 40px;
     }
     @media (max-width: 780px) { .pilot-box { grid-template-columns: 1fr; } }
     .pilot-box ul { list-style: none; margin-top: 12px; color: var(--muted); font-size: 14px; }
-    .pilot-box li { margin-bottom: 6px; }
+    .pilot-box li { margin-bottom: 8px; }
     .contact-card {
-      padding: 20px; border-radius: 14px; background: rgba(2,6,23,0.85); border: 1px solid var(--border);
-      font-size: 14px;
+      padding: 22px; border-radius: 14px; background: rgba(2,6,23,0.88); border: 1px solid var(--border); font-size: 14px;
     }
     .contact-card a { color: var(--cyan); text-decoration: none; font-weight: 700; }
-    footer { text-align: center; margin-top: 56px; font-size: 13px; color: var(--muted); }
+
+    .faq-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 14px; margin-bottom: 40px; }
+    .faq-item { padding: 18px; border-radius: 12px; border: 1px solid var(--border); background: var(--surface); }
+    .faq-item h4 { font-size: 15px; color: var(--cyan); margin-bottom: 6px; }
+    .faq-item p { font-size: 13px; color: var(--muted); }
+
+    footer { text-align: center; margin-top: 40px; font-size: 13px; color: var(--muted); border-top: 1px solid rgba(255,255,255,0.06); padding-top: 22px; }
   </style>
 </head>
 <body>
-  <canvas id="stars"></canvas>
-  <div class="grid-bg"></div>
+  <canvas id="hud-bg"></canvas>
+  <div class="cyber-floor"></div>
   <div class="wrap">
     <nav>
-      <div class="logo">NEXUS<span>//OPS</span></div>
-      <a class="nav-cta" href="mailto:contact.nexusops@gmail.com?subject=7-Day%20Free%20Automation%20Pilot">Start 7-Day Free Pilot</a>
+      <div class="logo"><span class="pulse-dot"></span> NEXUS // OPS</div>
+      <div class="nav-links">
+        <a href="#divisions">Divisions</a>
+        <a href="#roi">ROI Calculator</a>
+        <a href="#pilot">7-Day Pilot</a>
+        <a class="nav-cta" href="mailto:contact.nexusops@gmail.com?subject=7-Day%20Free%20Automation%20Pilot">Start Free Pilot</a>
+      </div>
     </nav>
 
     <section class="hero">
-      <div class="pill">AUTONOMOUS AI &amp; FUTURISTIC WEB SYSTEMS</div>
-      <h1>Automate Your Back-Office.<br/>Ship Sci-Fi Grade Software.</h1>
-      <p>Founded by Bilal Boukalkha. We deploy custom n8n workflows, AI voice &amp; booking agents, passive security audits, and futuristic web interfaces — starting with a zero-risk 7-day pilot.</p>
+      <div class="pill">NEXT-GEN AI OPERATIONS &amp; FUTURISTIC WEB SYSTEMS</div>
+      <h1>Eliminate 10+ Hours of Manual Work.<br/>Pay $0 Until the Pilot Proves It.</h1>
+      <p>Engineered by Bilal Boukalkha. We build self-hosted n8n workflows, AI voice &amp; booking pipelines, passive security audits, and sci-fi grade web interfaces — deployed live in 48–72 hours.</p>
       <div class="hero-btns">
-        <a class="btn-primary" href="mailto:contact.nexusops@gmail.com?subject=Free%207-Day%20Pilot">Book Your Free 7-Day Pilot</a>
-        <a class="btn-ghost" href="#divisions">Explore 7 Divisions</a>
+        <a class="btn-primary" href="mailto:contact.nexusops@gmail.com?subject=Free%207-Day%20Pilot%20Request">Launch Your Free 7-Day Pilot</a>
+        <a class="btn-ghost" href="#roi">Calculate Your Savings</a>
+      </div>
+      <div class="trust-strip">
+        <span>&#10003; Zero Upfront Risk</span>
+        <span>&#10003; You Own 100% of Code &amp; Workflows</span>
+        <span>&#10003; Dedicated EU Cloud or On-Prem</span>
       </div>
     </section>
 
     <section class="stats">
-      <div class="stat-card"><div class="stat-num">7 Days</div><div class="stat-lbl">Zero-Risk Live Pilot</div></div>
-      <div class="stat-card"><div class="stat-num">10+ hrs/wk</div><div class="stat-lbl">Manual Work Eliminated</div></div>
-      <div class="stat-card"><div class="stat-num">24/7</div><div class="stat-lbl">Automated Workflows &amp; Monitoring</div></div>
-      <div class="stat-card"><div class="stat-num">100%</div><div class="stat-lbl">Custom Code &amp; Self-Hosted Option</div></div>
+      <div class="stat-card"><div class="stat-num">7 Days</div><div class="stat-lbl">Free Live Production Pilot</div></div>
+      <div class="stat-card"><div class="stat-num">48–72h</div><div class="stat-lbl">First Workflow Deployment</div></div>
+      <div class="stat-card"><div class="stat-num">24/7</div><div class="stat-lbl">Autonomous Monitoring &amp; Alerts</div></div>
+      <div class="stat-card"><div class="stat-num">100%</div><div class="stat-lbl">Full Source &amp; Data Ownership</div></div>
     </section>
 
     <section id="divisions">
       <h2>7 Specialized Engineering Divisions</h2>
+      <p class="sec-sub">Every division targets a measurable bottleneck — built to save time, protect data, or increase conversions.</p>
       <div class="grid">
         <div class="card"><div class="card-tag">01 // LOGISTICS &amp; B2B</div><h3>Nexus B2B &amp; Logistics</h3><p>Automated document OCR, invoice parsing, shipment status updates, and ERP/Sheets synchronization via n8n.</p></div>
         <div class="card"><div class="card-tag">02 // VOICE &amp; BOOKING</div><h3>Apex Voice &amp; Booking</h3><p>24/7 multilingual inquiry routing, appointment confirmations, and instant follow-ups so zero leads slip away.</p></div>
         <div class="card"><div class="card-tag">03 // BACK-OFFICE</div><h3>LedgerFlow Compliance</h3><p>Automated receipt extraction, reconciliation logs, and audit-ready weekly executive summaries.</p></div>
         <div class="card"><div class="card-tag">04 // KNOWLEDGE AI</div><h3>Pulse RAG Micro-SaaS</h3><p>Private document search &amp; internal Q&amp;A assistants trained strictly on your company SOPs and manuals.</p></div>
         <div class="card"><div class="card-tag">05 // CYBER &amp; OSINT</div><h3>Aegis Passive Security</h3><p>Authorized TLS/SSL, DNS, and HTTP security header audits with actionable remediation checklists.</p></div>
-        <div class="card"><div class="card-tag">06 // DESIGN &amp; WEB</div><h3>Nexus Graphic &amp; Web Studio</h3><p>Futuristic sci-fi landing pages, interactive 3D/WebGL brand experiences, and high-converting UI/UX.</p></div>
+        <div class="card"><div class="card-tag">06 // DESIGN &amp; WEB</div><h3>Nexus Graphic &amp; Web Studio</h3><p>Futuristic sci-fi landing pages, interactive 3D/WebGL brand experiences, and conversion-engineered UI/UX.</p></div>
+        <div class="card"><div class="card-tag">07 // MEDIA &amp; BRAND</div><h3>Nova &amp; Vanguard Studio</h3><p>Automated English content pipelines, B2B LinkedIn/social packs, and technical brand storytelling.</p></div>
       </div>
     </section>
 
-    <section class="pilot-box">
+    <section id="roi" class="roi-panel">
       <div>
-        <div class="card-tag">ZERO-RISK ENGAGEMENT</div>
+        <div class="card-tag">INTERACTIVE ROI SIMULATOR</div>
+        <h2 style="text-align:left;margin-bottom:8px;">See What Manual Work Costs You</h2>
+        <p style="color:var(--muted);font-size:14px;margin-bottom:20px;">Adjust your team's weekly manual hours and hourly cost to estimate annual savings.</p>
+        <div class="slider-row">
+          <label><span>Manual repetitive hours / week</span><span id="hrs-val" style="color:var(--cyan);">15 hrs</span></label>
+          <input id="hrs-in" type="range" min="5" max="60" value="15" oninput="calcROI()" />
+        </div>
+        <div class="slider-row">
+          <label><span>Team blended hourly cost ($)</span><span id="rate-val" style="color:var(--cyan);">$35 / hr</span></label>
+          <input id="rate-in" type="range" min="15" max="120" value="35" oninput="calcROI()" />
+        </div>
+      </div>
+      <div class="roi-out">
+        <div style="font-size:12px;color:var(--muted);letter-spacing:1px;">ESTIMATED ANNUAL SAVINGS</div>
+        <div class="roi-big" id="roi-money">$21,840 / yr</div>
+        <div style="font-size:14px;color:var(--text);margin-bottom:14px;"><span id="roi-hours">624</span> hours reclaimed per year (80% automated)</div>
+        <a class="nav-cta" href="mailto:contact.nexusops@gmail.com?subject=ROI%20Pilot%20Request">Automate This Free for 7 Days</a>
+      </div>
+    </section>
+
+    <section id="pilot" class="pilot-box">
+      <div>
+        <div class="card-tag">ZERO-RISK GUARANTEE</div>
         <h2 style="text-align:left;margin-bottom:10px;">How Our 7-Day Free Pilot Works</h2>
-        <p style="color:var(--muted);font-size:15px;">We prove measurable time saved before you pay a single dollar.</p>
+        <p style="color:var(--muted);font-size:15px;">We prove measurable time saved in production before you pay a single dollar.</p>
         <ul>
-          <li>1. 15-minute scope check on one repetitive bottleneck.</li>
-          <li>2. We build &amp; deploy the live workflow in 48–72 hours.</li>
-          <li>3. Test it with your real team for 7 days free.</li>
-          <li>4. Keep it only if it delivers clear ROI.</li>
+          <li><strong>Step 1:</strong> 15-minute scope check on one repetitive bottleneck.</li>
+          <li><strong>Step 2:</strong> We build &amp; deploy your live workflow in 48–72 hours.</li>
+          <li><strong>Step 3:</strong> Your team tests it with real data for 7 days free.</li>
+          <li><strong>Step 4:</strong> Keep it only if it delivers clear, verified ROI.</li>
         </ul>
       </div>
       <div class="contact-card">
-        <div style="font-weight:700;color:var(--cyan);margin-bottom:10px;">DIRECT FOUNDER CONTACT</div>
+        <div style="font-weight:800;color:var(--cyan);margin-bottom:10px;">DIRECT FOUNDER CONTACT</div>
         <p style="margin-bottom:8px;"><strong>Founder:</strong> Bilal Boukalkha</p>
         <p style="margin-bottom:8px;"><strong>Email:</strong> <a href="mailto:contact.nexusops@gmail.com">contact.nexusops@gmail.com</a></p>
         <p style="margin-bottom:8px;"><strong>Accepted Payments:</strong> PayPal, Binance Pay, USDT (TRC20)</p>
-        <p style="color:var(--muted);font-size:12px;margin-top:10px;">Self-hosted on dedicated EU infrastructure or deployed directly to your cloud.</p>
+        <p style="color:var(--muted);font-size:12px;margin-top:10px;">Self-hosted on dedicated EU infrastructure or deployed directly to your own cloud.</p>
       </div>
     </section>
 
-    <footer>&copy; 2026 Nexus Ops • Engineered by Bilal Boukalkha</footer>
+    <section class="faq-grid">
+      <div class="faq-item"><h4>What if the 7-day pilot doesn't save us time?</h4><p>You owe $0. We part as friends with zero lock-in or hidden fees.</p></div>
+      <div class="faq-item"><h4>Who owns the workflows and code?</h4><p>You do 100%. Every n8n flow, script, and prompt can run on your own servers.</p></div>
+      <div class="faq-item"><h4>How do we start?</h4><p>Email contact.nexusops@gmail.com with one manual task you want gone this week.</p></div>
+    </section>
+
+    <footer>&copy; 2026 Nexus Ops • Engineered by Bilal Boukalkha • Autonomous AI &amp; Futuristic Web Systems</footer>
   </div>
 
   <script>
-    const c = document.getElementById("stars"), ctx = c.getContext("2d");
-    let w, h, pts = [];
+    function calcROI() {
+      const h = +document.getElementById("hrs-in").value;
+      const r = +document.getElementById("rate-in").value;
+      document.getElementById("hrs-val").textContent = h + " hrs";
+      document.getElementById("rate-val").textContent = "$" + r + " / hr";
+      const savedHrs = Math.round(h * 52 * 0.8);
+      const savedUsd = savedHrs * r;
+      document.getElementById("roi-hours").textContent = savedHrs.toLocaleString();
+      document.getElementById("roi-money").textContent = "$" + savedUsd.toLocaleString() + " / yr";
+    }
+    calcROI();
+
+    const c = document.getElementById("hud-bg"), ctx = c.getContext("2d");
+    let w, h, pts = [], mx = -999, my = -999;
     function resize() { w = c.width = innerWidth; h = c.height = innerHeight; }
     window.addEventListener("resize", resize); resize();
-    for (let i = 0; i < 85; i++) pts.push({ x: Math.random()*w, y: Math.random()*h, vx: (Math.random()-0.5)*0.35, vy: (Math.random()-0.5)*0.35, r: Math.random()*1.7+0.4 });
+    window.addEventListener("mousemove", e => { mx = e.clientX; my = e.clientY; }, { passive: true });
+    for (let i = 0; i < 75; i++) pts.push({ x: Math.random()*w, y: Math.random()*h, vx: (Math.random()-0.5)*0.4, vy: (Math.random()-0.5)*0.4, r: Math.random()*1.8+0.5 });
     function loop() {
       ctx.clearRect(0,0,w,h);
       for (const p of pts) {
         p.x += p.vx; p.y += p.vy;
         if (p.x < 0) p.x = w; if (p.x > w) p.x = 0;
         if (p.y < 0) p.y = h; if (p.y > h) p.y = 0;
-        ctx.fillStyle = "rgba(56,189,248,0.55)";
+        const d = Math.hypot(p.x - mx, p.y - my);
+        if (d < 130) {
+          ctx.strokeStyle = `rgba(56,189,248,${(1 - d/130)*0.35})`;
+          ctx.beginPath(); ctx.moveTo(p.x, p.y); ctx.lineTo(mx, my); ctx.stroke();
+        }
+        ctx.fillStyle = "rgba(56,189,248,0.6)";
         ctx.beginPath(); ctx.arc(p.x, p.y, p.r, 0, Math.PI*2); ctx.fill();
       }
       requestAnimationFrame(loop);
